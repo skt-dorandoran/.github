@@ -8,6 +8,13 @@
 
 ## 🧠 Project Overview
 
+**T.mate**는 청각장애인을 위한 AI 음성 통화 Android 앱입니다. 상대방의 말을 실시간 자막으로 보여 주고, 입력한 텍스트를 음성으로 바꿔 상대방에게 들려줍니다.
+
+- 실시간 음성 인식(STT) 자막과 침묵, 이해 실패 감지
+- 텍스트 입력과 AI 추천 답변을 음성(TTS)으로 전달
+- 내 목소리를 학습한 음성 클론으로 말하기
+- 발음이 부정확한 발화를 자연스러운 문장으로 바꾸는 AI 보정
+
 본 프로젝트는  
 AI 기술을 활용하여 **실제 문제를 해결하는 서비스 구현**을 목표로 합니다.
 
@@ -19,26 +26,28 @@ AI 기술을 활용하여 **실제 문제를 해결하는 서비스 구현**을 
 
 ---
 
-## 🛠 Tech Stack
+## 🏗 Architecture
 
-**Frontend**
-- React
-- TypeScript
+```mermaid
+flowchart LR
+    App["T.mate Android 앱<br/>(frontend)"]
+    Peer["통화 상대방의 앱"]
+    Backend["API 서버<br/>(backend)"]
+    AI["WhisperX STT 서버<br/>(ai)"]
+    Deepgram["Deepgram<br/>실시간 STT"]
+    ElevenLabs["ElevenLabs<br/>음성 클론, TTS"]
+    OpenAI["OpenAI<br/>추천 답변, 발화 보정"]
 
-**Backend**
-- Python / Java
-- FastAPI / Spring Boot
-- MySQL / PostgreSQL
+    App <-->|WebRTC 통화| Peer
+    App <-->|HTTPS, WebSocket| Backend
+    App -->|AI 보정용 WAV 파일| AI
+    Backend --> Deepgram
+    Backend --> ElevenLabs
+    Backend --> OpenAI
+```
 
-**AI**
-- Python
-- PyTorch / TensorFlow
-- Data Preprocessing & Modeling
-
-**Infra**
-- Docker
-- GitHub Actions
-- Cloud (AWS / GCP)
+- 앱은 백엔드와 AI 서버를 각각 직접 호출합니다. 백엔드와 AI 서버 사이의 호출은 없습니다.
+- AI 보정 시 앱이 녹음한 음성을 AI 서버에서 텍스트로 바꾼 뒤, 그 텍스트를 백엔드에 보내 문장을 보정합니다.
 
 ---
 
@@ -46,9 +55,31 @@ AI 기술을 활용하여 **실제 문제를 해결하는 서비스 구현**을 
 
 | Repository | Description |
 |-----------|-------------|
-| `frontend` | 사용자 UI 및 클라이언트 로직 |
-| `backend`  | 서버, API, 비즈니스 로직 |
-| `ai`       | 데이터 처리, 모델 학습 및 추론 |
+| [`frontend`](https://github.com/skt-dorandoran/frontend) | T.mate Android 앱 (통화, 자막, 음성 클론, AI 보정 화면) |
+| [`backend`](https://github.com/skt-dorandoran/backend)  | 실시간 STT, 음성 클론/TTS, 추천 답변, 발화 보정 API 서버 |
+| [`ai`](https://github.com/skt-dorandoran/ai)       | WhisperX 기반 음성 파일 STT 서버 |
+
+---
+
+## 🛠 Tech Stack
+
+**Frontend**
+- Kotlin, Jetpack Compose
+- WebRTC (커스텀 빌드), JNI / C++
+- sherpa-onnx
+
+**Backend**
+- Python, FastAPI
+- Deepgram, ElevenLabs, OpenAI
+
+**AI**
+- Python, FastAPI
+- WhisperX, PyTorch
+
+**Infra**
+- Docker, Nginx Proxy Manager
+- GitHub Actions
+- AWS Lightsail
 
 ---
 
