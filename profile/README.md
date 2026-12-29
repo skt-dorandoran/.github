@@ -30,13 +30,13 @@ AI 기술을 활용하여 **실제 문제를 해결하는 서비스 구현**을 
 
 ```mermaid
 flowchart LR
-    App["T.mate Android 앱<br/>(frontend)"]
+    App["T.mate Android<br/>앱 (frontend)"]
     Peer["통화 상대방의 앱"]
     Backend["API 서버<br/>(backend)"]
-    AI["WhisperX STT 서버<br/>(ai)"]
+    AI["WhisperX STT<br/>서버 (ai)"]
     Deepgram["Deepgram<br/>실시간 STT"]
     ElevenLabs["ElevenLabs<br/>음성 클론, TTS"]
-    OpenAI["OpenAI<br/>추천 답변, 발화 보정"]
+    OpenAI["OpenAI<br/>추천 답변<br/>발화 보정"]
 
     App <-->|WebRTC 통화| Peer
     App <-->|HTTPS, WebSocket| Backend
