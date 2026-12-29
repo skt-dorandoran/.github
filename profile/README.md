@@ -85,11 +85,11 @@ flowchart LR
 
 ## 👥 Team
 
-- 한재용([rigizer](https://github.com/rigizer)): ㅇㅇㅇ 담당, 팀장
-- 서채영([szzairong](https://github.com/szzairong)): ㅇㅇㅇ 담당
-- 윤수용([Richardyun01](https://github.com/Richardyun01)): ㅇㅇㅇ 담당
-- 윤혜린([YOOhyerin](https://github.com/YOOhyerin)): ㅇㅇㅇ 담당
-- 윤아영([azeroo0](https://github.com/azeroo0)): ㅇㅇㅇ 담당
+- 한재용([rigizer](https://github.com/rigizer)): Android 앱 총괄(WebRTC 통화, STT/TTS 연동, 음성 클론, AI 보정), 통화 시그널링 서버 담당, 팀장
+- 서채영([szzairong](https://github.com/szzairong)): 앱 UI/UX 디자인(온보딩, 설정, 음성 클론, 수신 및 통화 화면) 담당
+- 윤수용([Richardyun01](https://github.com/Richardyun01)): 백엔드 구축 및 배포 자동화, STT, 음성 클론/TTS API, WhisperX 서버, 텍스트 통화 및 AI 보정 UI 담당
+- 윤혜린([YOOhyerin](https://github.com/YOOhyerin)): 백엔드 AI API(추천 답변, 발화 교정, 침묵 및 이해 실패 감지) 담당
+- 윤아영([azeroo0](https://github.com/azeroo0)): 앱 UI(다이얼 키패드, 원클릭 답변 화면, 전화번호 표시 형식) 담당
 
 ---
 
