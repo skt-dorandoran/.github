@@ -12,7 +12,7 @@
 
 - 실시간 음성 인식(STT) 자막과 침묵, 이해 실패 감지
 - 텍스트 입력과 AI 추천 답변을 음성(TTS)으로 전달
-- 내 목소리를 학습한 음성 클론으로 말하기
+- 녹음해 등록한 내 목소리로 말하는 음성 클론
 - 발음이 부정확한 발화를 자연스러운 문장으로 바꾸는 AI 보정
 
 ### 청각장애인에게 전화 앱이 필요한 이유
@@ -62,22 +62,24 @@ AI 기술을 활용하여 **실제 문제를 해결하는 서비스 구현**을 
 flowchart LR
     App["T.mate Android<br/>앱 (frontend)"]
     Peer["통화 상대방의 앱"]
-    Backend["API 서버<br/>(backend)"]
-    Whisper["휴대폰 안의<br/>Whisper<br/>(sherpa-onnx)"]
-    Deepgram["Deepgram<br/>실시간 STT"]
-    ElevenLabs["ElevenLabs<br/>음성 클론, TTS"]
+    Backend["서버 (backend)<br/>API, 인증<br/>시그널링, TURN"]
+    Caption["휴대폰 안의 자막<br/>(TinyASR)"]
+    Whisper["휴대폰 안의<br/>AI 보정 받아쓰기<br/>(Whisper)"]
+    Voice["휴대폰 안의<br/>음성 클론<br/>(OpenVoice V2,<br/>MeloTTS)"]
     LLM["OpenAI 호환 API<br/>(운영: NVIDIA)<br/>추천 답변<br/>발화 보정"]
 
     App <-->|WebRTC 통화| Peer
     App <-->|HTTPS, WebSocket| Backend
+    App <-->|통화 음성, 자막| Caption
     App <-->|AI 보정용 음성, 글| Whisper
-    Backend --> Deepgram
-    Backend --> ElevenLabs
+    App <-->|입력한 글, 내 목소리| Voice
     Backend --> LLM
 ```
 
+- 자막: 내 말과 상대방의 말을 휴대폰 안의 TinyASR이 글로 변환
+- 음성 클론: 휴대폰 안에서 목소리를 등록하고, 입력한 글을 그 목소리로 합성
 - AI 보정: 녹음한 말을 휴대폰 안의 Whisper가 글로 변환 → 앱이 그 글을 백엔드로 보내 문장 보정
-- 추천 답변과 발화 보정: 백엔드가 OpenAI 호환 API로 호출 (운영은 NVIDIA API)
+- 추천 답변과 발화 보정: 백엔드가 대화 글을 OpenAI 호환 API로 보내 처리 (운영은 NVIDIA API)
 - `ai` 저장소: AI 보정에 쓸 음성 인식 모델을 학습하고 평가
 
 ---
@@ -86,8 +88,8 @@ flowchart LR
 
 | Repository | Description |
 |-----------|-------------|
-| [`frontend`](https://github.com/skt-dorandoran/frontend) | T.mate Android 앱 (통화, 자막, 음성 클론, AI 보정 화면) |
-| [`backend`](https://github.com/skt-dorandoran/backend)  | 실시간 STT, 음성 클론/TTS, 추천 답변, 발화 보정 API 서버 |
+| [`frontend`](https://github.com/skt-dorandoran/frontend) | T.mate Android 앱 (통화, 기기 안 자막과 음성 클론, AI 보정) |
+| [`backend`](https://github.com/skt-dorandoran/backend)  | 추천 답변, 발화 보정, 인증 API와 시그널링, TURN 서버 |
 | [`ai`](https://github.com/skt-dorandoran/ai)       | 청각장애로 불분명해진 발음을 알아듣기 위한 음성 인식 모델(whisper-small) 학습 코드와 결과 |
 | [`paper`](https://github.com/skt-dorandoran/paper) | T.mate 논문 초안 (웹, PDF, MD) |
 
@@ -108,11 +110,13 @@ T.mate의 설계와 구현, 난청 화자가 대부분인 공개 음성으로 Wh
 **Frontend**
 - Kotlin, Jetpack Compose
 - WebRTC, JNI / C++
-- sherpa-onnx
+- TinyASR (자막), Whisper (AI 보정 받아쓰기), OpenVoice V2 + MeloTTS (음성 클론)
+- sherpa-onnx, ONNX Runtime
 
 **Backend**
 - Python, FastAPI
-- Deepgram, ElevenLabs, OpenAI 호환 API (운영은 NVIDIA)
+- OpenAI 호환 API (운영은 NVIDIA)
+- Node.js (시그널링), coturn (TURN)
 
 **AI**
 - Python, PyTorch, Transformers
