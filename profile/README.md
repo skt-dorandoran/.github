@@ -89,6 +89,17 @@ flowchart LR
 | [`frontend`](https://github.com/skt-dorandoran/frontend) | T.mate Android 앱 (통화, 자막, 음성 클론, AI 보정 화면) |
 | [`backend`](https://github.com/skt-dorandoran/backend)  | 실시간 STT, 음성 클론/TTS, 추천 답변, 발화 보정 API 서버 |
 | [`ai`](https://github.com/skt-dorandoran/ai)       | 청각장애로 불분명해진 발음을 알아듣기 위한 음성 인식 모델(whisper-small) 학습 코드와 결과 |
+| [`paper`](https://github.com/skt-dorandoran/paper) | T.mate 논문 초안 (웹, PDF, MD) |
+
+---
+
+## 📄 논문 (초안)
+
+**청각장애인의 전화 통화를 돕는 AI 통화 앱 T.mate: 불분명한 발화의 기기 내 음성 인식과 통화 지원**
+
+T.mate의 설계와 구현, 난청 화자가 대부분인 공개 음성으로 Whisper-small을 파인튜닝한 과정과 결과를 정리한 글입니다.
+
+[웹](https://skt-dorandoran.github.io/paper/) · [PDF](https://skt-dorandoran.github.io/paper/tmate-paper-draft.pdf) · [MD](https://github.com/skt-dorandoran/paper/blob/main/README.md)
 
 ---
 
