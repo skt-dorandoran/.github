@@ -88,7 +88,7 @@ flowchart LR
 |-----------|-------------|
 | [`frontend`](https://github.com/skt-dorandoran/frontend) | T.mate Android 앱 (통화, 자막, 음성 클론, AI 보정 화면) |
 | [`backend`](https://github.com/skt-dorandoran/backend)  | 실시간 STT, 음성 클론/TTS, 추천 답변, 발화 보정 API 서버 |
-| [`ai`](https://github.com/skt-dorandoran/ai)       | 구음장애 한국어 음성 인식 모델(whisper-small) 학습 코드와 결과 |
+| [`ai`](https://github.com/skt-dorandoran/ai)       | 청각장애로 불분명해진 발음을 알아듣기 위한 음성 인식 모델(whisper-small) 학습 코드와 결과 |
 
 ---
 
